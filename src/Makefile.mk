@@ -206,27 +206,28 @@ clean:
 		$(ALL_UTILS)
 
 
-# Install.  This should really use a shell script instead.
+# Install only the binaries built by this configuration.
+# Other CPU variants must remain installed in a shared prefix.
 #
 install:
 	@echo "Copying binaries into ${KLH10_HOME}"
 	@-rm -rf ${KLH10_HOME}/flushed
 	@-mkdir  ${KLH10_HOME}/flushed
-	@if [ -x ${KLH10_HOME}/kn10-ks ]; then \
+	@if [ -x kn10-ks ] && [ -x ${KLH10_HOME}/kn10-ks ]; then \
 		mv ${KLH10_HOME}/kn10-ks ${KLH10_HOME}/flushed; fi
-	@if [ -x ${KLH10_HOME}/kn10-ks-its ]; then \
+	@if [ -x kn10-ks-its ] && [ -x ${KLH10_HOME}/kn10-ks-its ]; then \
 		mv ${KLH10_HOME}/kn10-ks-its ${KLH10_HOME}/flushed; fi
-	@if [ -x ${KLH10_HOME}/kn10-kl ]; then \
+	@if [ -x kn10-kl ] && [ -x ${KLH10_HOME}/kn10-kl ]; then \
 		mv ${KLH10_HOME}/kn10-kl ${KLH10_HOME}/flushed; fi
-	@if [ -x ${KLH10_HOME}/dprpxx ]; then \
+	@if [ -x dprpxx ] && [ -x ${KLH10_HOME}/dprpxx ]; then \
 		mv ${KLH10_HOME}/dprpxx ${KLH10_HOME}/flushed; fi
-	@if [ -x ${KLH10_HOME}/dptm03 ]; then \
+	@if [ -x dptm03 ] && [ -x ${KLH10_HOME}/dptm03 ]; then \
 		mv ${KLH10_HOME}/dptm03 ${KLH10_HOME}/flushed; fi
-	@if [ -x ${KLH10_HOME}/dpni20 ]; then \
+	@if [ -x dpni20 ] && [ -x ${KLH10_HOME}/dpni20 ]; then \
 		mv ${KLH10_HOME}/dpni20 ${KLH10_HOME}/flushed; fi
-	@if [ -x ${KLH10_HOME}/dpimp  ]; then \
+	@if [ -x dpimp ] && [ -x ${KLH10_HOME}/dpimp ]; then \
 		mv ${KLH10_HOME}/dpimp  ${KLH10_HOME}/flushed; fi
-	@if [ -x ${KLH10_HOME}/dpchaos ]; then \
+	@if [ -x dpchaos ] && [ -x ${KLH10_HOME}/dpchaos ]; then \
 		mv ${KLH10_HOME}/dpchaos ${KLH10_HOME}/flushed; fi
 	@if [ -x kn10-ks  ]; then cp -p kn10-ks  ${KLH10_HOME}/; fi
 	@if [ -x kn10-ks-its ]; then cp -p kn10-ks-its ${KLH10_HOME}/; fi
