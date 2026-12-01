@@ -1,4 +1,3 @@
-/configure
 /aclocal.m4
 bld/*/*.h
 bld/*/*.o
@@ -18,10 +17,24 @@ config.status
 autom4te.cache
 new
 src/tags
-src/config.h.in
 tmp*/*
 #*#
 */#*#
 *.~*
 */*.~*
 *~
+
+# Additional generated build/test output (v1)
+/bld-*/
+/config.log
+/config.cache
+/Makefile
+/src/Makefile
+__pycache__/
+*.pyc
+
+# Optional SUPDUP build outputs and editor backups
+/contrib/supdup/supdup
+/contrib/supdup/supdupd
+/contrib/supdup/supdup-login
+*.orig
