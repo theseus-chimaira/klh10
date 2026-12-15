@@ -8,7 +8,7 @@ export PDP10_PREFIX
 : "${TMPDIR:=$HOME/tmp}"
 export TMPDIR
 mkdir -p "$TMPDIR"
-. "$root/install-priv-v1.sh"
+. "$root/install-priv.sh"
 : "${JOBS:=2}"
 case "$JOBS" in ''|*[!0-9]*|0) echo "invalid JOBS" >&2; exit 2;; esac
 
